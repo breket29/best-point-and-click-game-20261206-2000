@@ -1,42 +1,47 @@
-// Gull Rock Light — configuration: canvas size, palette, hotspot geometry.
-// One job: the numbers every other file agrees on. Nothing here draws or decides.
-export const VIEW_WIDTH = 1280;
-export const VIEW_HEIGHT = 720;
-export const FLOOR_Y = 566;
-
-export const WALK_SPEED = 430;
+// Breakwater Light — configuration: canvas size, palette and scene geometry.
+// Every number the painters and the walk-then-act loop share lives here, so a
+// scene can be re-tuned in one place without touching the logic.
+export const VIEW = { width: 1280, height: 720 };
+export const FLOOR_Y = 560; // the ground line Wren walks on in every scene
+export const WALK_SPEED = 300; // pixels per second
+export const PLAYER_HOME = { cottage: 640, cliff: 180, lamp: 640 };
 
 export const PALETTE = {
-  wallTop: '#8a6f5c',
-  wallBottom: '#6b5344',
-  wainscot: '#4c382c',
-  floorA: '#7a5a3c',
-  floorB: '#6b4c31',
-  rug: '#7e3b3b',
-  rugTrim: '#d9a441',
-  skyDusk: '#2e3a5e',
-  skyHorizon: '#c96f3f',
-  sea: '#233246',
-  brass: '#c9973f',
-  brassDark: '#8a6a26',
-  glassDark: '#3a4a5e',
-  lampGlow: '#ffd97a',
-  parchment: '#f2e3c2',
-  parchmentEdge: '#a8845a',
-  ink: '#2e2118',
-  marenShawl: '#5e4a7a',
-  pipCoat: '#2e6b6b',
-  pipSkin: '#e8b98d',
-  gold: '#e8b23f',
+  nightSky: '#1b2a4a',
+  stormSky: '#232c3d',
+  seaDark: '#12233a',
+  seaLight: '#2e4d6e',
+  cottageWall: '#6b4a2f',
+  cottageWallDark: '#4e3520',
+  woodDark: '#3a2716',
+  woodMid: '#7a5230',
+  woodLight: '#a67c4e',
+  hearthGlow: '#ff9a3c',
+  hearthDeep: '#c33d12',
+  lampGold: '#ffd76a',
+  lampBright: '#fff3b0',
+  brass: '#c9a227',
+  clothBlue: '#3f6ea5',
+  cloak: '#274b63',
+  cloakDark: '#1b3547',
+  skin: '#e8b88a',
+  hair: '#2e1d12',
+  rain: '#9db8d6',
+  text: '#f4ead8',
+  textDim: '#c9b896',
+  panel: '#1c1410',
+  panelEdge: '#8a6a3f',
+  gold: '#ffd76a',
 };
 
-export const HOTSPOTS = {
-  maren: { x: 96, y: 330, w: 190, h: 236, walkTo: 300, label: 'Talk to Maren' },
-  window: { x: 452, y: 84, w: 260, h: 220, walkTo: 580, label: 'Look out the window' },
-  lamp: { x: 936, y: 150, w: 210, h: 330, walkTo: 920, label: 'The lighthouse lamp' },
+export const SCENE_ORDER = ['cottage', 'cliff', 'lamp'];
+export const SCENE_TITLE = {
+  cottage: "The Keeper's Cottage — Breakwater Point",
+  cliff: 'The Cliff Path — rain on the tower steps',
+  lamp: 'The Lamp Room — the great lens sleeps',
 };
-
-export const INVENTORY_SLOTS = [
-  { id: 'oil', x: 470, y: 672, w: 150, h: 40 },
-  { id: 'flint', x: 640, y: 672, w: 150, h: 40 },
-];
+export const OBJECTIVE = {
+  cottage: 'Find lamp oil and tools, then climb to the lamp room.',
+  cliff: 'Light the way, free the rusted gate, climb the tower.',
+  lamp: 'Clean the lens, fill the reservoir, strike the flint.',
+};
